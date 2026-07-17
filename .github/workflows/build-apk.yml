@@ -15,6 +15,21 @@ jobs:
         run: |
           echo "android.useAndroidX=true" >> VoiceAssistant/gradle.properties
           echo "android.enableJetifier=true" >> VoiceAssistant/gradle.properties
+      - name: Add launcher icon
+        run: |
+          mkdir -p VoiceAssistant/app/src/main/res/drawable
+          cat > VoiceAssistant/app/src/main/res/drawable/ic_launcher.xml << 'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+              <path
+                  android:fillColor="#6750A4"
+                  android:pathData="M54,54m-54,0a54,54 0,1 1,108,0a54,54 0,1 1,-108,0"/>
+          </vector>
+          EOF
+          sed -i 's#@mipmap/ic_launcher#@drawable/ic_launcher#' VoiceAssistant/app/src/main/AndroidManifest.xml
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
