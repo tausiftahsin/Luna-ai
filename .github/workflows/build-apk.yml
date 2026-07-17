@@ -22,9 +22,12 @@ jobs:
           java-version: '17'
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+      - name: Generate Gradle wrapper
+        working-directory: VoiceAssistant
+        run: gradle wrapper --gradle-version 8.4 --no-daemon
       - name: Build debug APK
         working-directory: VoiceAssistant
-        run: gradle assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
