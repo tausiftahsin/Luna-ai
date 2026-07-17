@@ -29,7 +29,8 @@ jobs:
                   android:pathData="M54,54m-54,0a54,54 0,1 1,108,0a54,54 0,1 1,-108,0"/>
           </vector>
           EOF
-          sed -i 's#@mipmap/ic_launcher#@drawable/ic_launcher#' VoiceAssistant/app/src/main/AndroidManifest.xml- name: Fix speech recognizer constant
+          sed -i 's#@mipmap/ic_launcher#@drawable/ic_launcher#' VoiceAssistant/app/src/main/AndroidManifest.xml
+      - name: Fix speech recognizer constant
         run: |
           sed -i 's/RESULTS_RECOGNIZED/RESULTS_RECOGNITION/' VoiceAssistant/app/src/main/java/com/example/voiceassistant/MainActivity.kt
       - name: Set up JDK 17
